@@ -16,20 +16,20 @@
 #chestHotGrid{margin-top:6px}
 #chestPanel .chest-hint{margin-top:8px;font-size:10px;color:#777;text-align:center;letter-spacing:1px}.grid{display:grid;grid-template-columns:repeat(9,46px);gap:3px}#inventory,#chestPanel{left:50%;top:50%}#invHotbar{margin-top:10px;padding-top:10px;border-top:2px solid #444}#invTop{display:flex;gap:14px;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid #444}#invLeft{display:flex;gap:12px}#armorSlots{display:grid;grid-template-columns:46px;gap:6px;align-self:flex-start}#invPreview{width:160px;height:220px;background:#0b0b0e;border:2px solid #444;border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}#invPreview canvas{width:160px;height:220px;image-rendering:pixelated}#cursorItem{position:absolute;width:32px;height:32px;pointer-events:none;background-repeat:no-repeat;image-rendering:pixelated;z-index:50;transform:translate(-50%,-50%);display:none}
 /* ---- Hypixel-style Bed Wars GUI ---- */
-#shop,#upgradeShop{--gslot:50px;position:fixed;left:calc(var(--app-left) + var(--app-vw) * 0.5);top:calc(var(--app-top) + var(--app-vh) * 0.5);transform:translate(-50%,-50%);display:none;flex-direction:column;pointer-events:auto;background:#c6c6c6;padding:10px 12px 11px;border:2px solid #000;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555,0 18px 60px rgba(0,0,0,.78);z-index:30;font-family:'Courier New',monospace;image-rendering:pixelated;max-width:calc(var(--app-vw) - 8px);max-height:calc(var(--app-vh) - 8px)}
+#shop,#upgradeShop{--gslot:min(50px, calc((var(--app-vw) - 58px) / 9));position:fixed;left:calc(var(--app-left) + var(--app-vw) * 0.5);top:calc(var(--app-top) + var(--app-vh) * 0.5);transform:translate(-50%,-50%);display:none;flex-direction:column;pointer-events:auto;background:#c6c6c6;padding:10px 12px 11px;border:2px solid #000;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555,0 18px 60px rgba(0,0,0,.78);z-index:30;font-family:'Courier New',monospace;image-rendering:pixelated;max-width:calc(var(--app-vw) - 8px);max-height:calc(var(--app-vh) - 8px)}
 #shop.open,#upgradeShop.open{display:flex}
 .gui-head{position:relative;display:flex;align-items:center;justify-content:center;min-width:calc(var(--gslot, 50px) * 9 + 22px);padding:0 0 8px;margin-bottom:8px;border-bottom:2px solid #8b8b8b}
 .gui-title{font-family:'Press Start 2P','Courier New',monospace;font-size:10px;color:#3f3f3f;text-shadow:1px 1px 0 #fff;text-align:center;letter-spacing:1px}
 #shopClose,#upgradeClose{position:absolute;right:0;top:-2px;width:20px;height:20px;line-height:18px;text-align:center;background:#8b8b8b;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555;color:#3f3f3f;font-size:12px;font-weight:bold;cursor:pointer}
 #shopClose:hover,#upgradeClose:hover{background:#b8b8b8;color:#000}
-.gui-grid{display:grid;grid-template-columns:repeat(9,var(--gslot, 50px));grid-auto-rows:var(--gslot, 50px);gap:2px;padding:3px;background:#8b8b8b;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;overflow-y:auto;max-height:66vh;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.gui-grid{display:grid;grid-template-columns:repeat(9,var(--gslot, 50px));grid-auto-rows:var(--gslot, 50px);gap:2px;padding:3px;background:#8b8b8b;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;overflow-y:auto;max-height:max(120px, calc(var(--app-vh) - 190px));overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .gui-slot{position:relative;display:flex;align-items:center;justify-content:center;background:#8b8b8b;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff}
 .gui-slot.item{cursor:pointer}
 .gui-slot.item:hover{background:#a6a6a6}
 .gui-slot.item:hover .ico{filter:brightness(1.18)}
-.gui-slot .ico{position:absolute;left:50%;top:2px;transform:translateX(-50%);background-repeat:no-repeat;image-rendering:pixelated;flex:0 0 auto;pointer-events:none}
-.gui-slot .cnt{position:absolute;right:2px;top:1px;font-family:'Press Start 2P','Courier New',monospace;font-size:9px;line-height:1;color:#fff;text-shadow:2px 2px 0 #3f3f3f;pointer-events:none}
-.gui-slot .price{position:absolute;left:1px;right:1px;bottom:1px;display:flex;align-items:center;justify-content:center;gap:2px;height:13px;font-family:'Courier New',monospace;font-size:10px;font-weight:bold;line-height:1;background:rgba(0,0,0,.62);color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;letter-spacing:0}
+.gui-slot .ico{position:absolute;left:50%;top:clamp(1px, calc(var(--gslot, 50px) * 0.04), 2px);transform:translateX(-50%);background-repeat:no-repeat;image-rendering:pixelated;flex:0 0 auto;pointer-events:none}
+.gui-slot .cnt{position:absolute;right:2px;top:1px;font-family:'Press Start 2P','Courier New',monospace;font-size:clamp(7px, calc(var(--gslot, 50px) * 0.18), 9px);line-height:1;color:#fff;text-shadow:2px 2px 0 #3f3f3f;pointer-events:none}
+.gui-slot .price{position:absolute;left:1px;right:1px;bottom:1px;display:flex;align-items:center;justify-content:center;gap:2px;height:clamp(8px, calc(var(--gslot, 50px) * 0.26), 13px);font-family:'Courier New',monospace;font-size:clamp(7px, calc(var(--gslot, 50px) * 0.2), 10px);font-weight:bold;line-height:1;background:rgba(0,0,0,.62);color:#fff;text-shadow:1px 1px 0 #000;pointer-events:none;letter-spacing:0}
 .gui-slot .price .ci{background-repeat:no-repeat;image-rendering:pixelated;flex:0 0 auto}
 .gui-slot .price.iron{color:#ededed}.gui-slot .price.gold{color:#ffd54a}.gui-slot .price.emerald{color:#6bff8f}.gui-slot .price.diamond{color:#7ff5e8}
 .gui-slot .price.maxed{color:#ffd966;background:rgba(58,44,0,.72);letter-spacing:1px}
@@ -38,7 +38,7 @@
 .gui-slot.disabled .price.iron,.gui-slot.disabled .price.gold,.gui-slot.disabled .price.emerald,.gui-slot.disabled .price.diamond{color:#ff9a9a}
 .gui-slot.disabled .price.maxed{color:#ffd966;background:rgba(58,44,0,.72)}
 .cat-bar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
-.cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px 3px;background:#8b8b8b;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555;cursor:pointer;color:#3f3f3f;font-size:9px;font-weight:bold;line-height:1;letter-spacing:0;text-align:center;white-space:nowrap;user-select:none}
+.cat-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px 3px;background:#8b8b8b;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555;cursor:pointer;color:#3f3f3f;font-size:clamp(7px, calc(var(--gslot, 50px) * 0.18), 9px);font-weight:bold;line-height:1;letter-spacing:0;text-align:center;white-space:nowrap;user-select:none}
 .cat-btn:hover{background:#aeaeae}
 .cat-btn.active{background:#dcc96f;box-shadow:inset 2px 2px 0 #fff8cf,inset -2px -2px 0 #7d6a1f;color:#2a2400}
 .cat-btn .ico{background-repeat:no-repeat;image-rendering:pixelated;flex:0 0 auto}
@@ -55,10 +55,6 @@
 #shopTip .st-cost b{font-weight:bold}
 #shopTip .st-hint{margin-top:4px;color:#8f8fbf;font-size:11px;font-style:italic}
 #shopTip .cur-iron{color:#e8e8e8}#shopTip .cur-gold{color:#ffd54a}#shopTip .cur-emerald{color:#6bff8f}#shopTip .cur-diamond{color:#7ff5e8}
-@media (max-height:780px){#shop,#upgradeShop{--gslot:46px}}
-@media (max-height:560px){#shop,#upgradeShop{--gslot:40px}}
-@media (max-width:560px){#shop,#upgradeShop{--gslot:33px}}
-@media (max-width:340px){#shop,#upgradeShop{--gslot:28px}}
 @media (max-height:660px){#inventory{transform:translate(-50%,-50%) scale(.85)}}
 @media (max-width:520px){#inventory{transform:translate(-50%,-50%) scale(.8)}}
 @media (max-height:760px){#chestPanel{transform:translate(-50%,-50%) scale(.9)}}
@@ -369,7 +365,7 @@ body.touch #hint b{font-size:14px;letter-spacing:2px}
 .panel-close{position:absolute;top:-6px;right:-6px;width:30px;height:30px;line-height:26px;text-align:center;background:#8b8b8b;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555;color:#3f3f3f;font-size:20px;font-weight:bold;cursor:pointer;z-index:6}
 .panel-close:hover{background:#b8b8b8;color:#000}
 body.touch .panel-close{width:46px;height:46px;line-height:42px;font-size:24px;top:-9px;right:-9px}
-body.touch #shopClose,body.touch #upgradeClose{width:42px;height:42px;line-height:38px;font-size:22px;right:-8px;top:-8px}
+body.touch #shopClose,body.touch #upgradeClose{width:42px;height:42px;line-height:38px;font-size:22px;right:2px;top:2px}
 @media (max-height:560px){
   #inventory{transform:translate(-50%,-50%) scale(.62)}
   #chestPanel{transform:translate(-50%,-50%) scale(.62)}
@@ -392,7 +388,7 @@ body.touch #shopClose,body.touch #upgradeClose{width:42px;height:42px;line-heigh
 /* If a panel is still taller than the visible area, let the panel itself
    scroll so no shop row becomes unreachable on small iPhones. */
 body.touch #shop,body.touch #upgradeShop{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-body.touch #shop .gui-head,body.touch #upgradeShop .gui-head{position:sticky;top:0;z-index:5;background:#c6c6c6}
+body.touch #shop .gui-head,body.touch #upgradeShop .gui-head{position:sticky;top:0;z-index:5;background:#c6c6c6;padding-right:46px;min-height:44px;align-items:center}
 
 /* Fullscreen / platform notices. */
 #uiToast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:calc(100vw - 28px);padding:9px 14px;background:rgba(10,14,26,.96);border:2px solid #7ff5e8;border-radius:7px;color:#e6f0ff;font-family:'Courier New',monospace;font-size:12px;line-height:1.5;text-align:center;letter-spacing:.3px;box-shadow:0 8px 28px rgba(0,0,0,.65);z-index:900;opacity:0;pointer-events:none;transition:opacity .22s}
@@ -1505,7 +1501,7 @@ scene.fog = new THREE.Fog(0xc4dbf0, 70, 175);
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 600);
 scene.add(camera);
 
-const QUALITY = { maxPixelRatio: 2, shadowMapSize: 1024 };
+const QUALITY = { maxPixelRatio: 2, shadowMapSize: 2048 };
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', stencil: false });
 renderer.setSize(innerWidth, innerHeight);
@@ -1749,12 +1745,47 @@ const FACE_AXIS = FACES.map(F => F.n[0] !== 0 ? 0 : (F.n[1] !== 0 ? 1 : 2));
 const FACE_AXIS_A = FACE_AXIS.map(a => (a + 1) % 3);
 const FACE_AXIS_B = FACE_AXIS.map(a => (a + 2) % 3);
 const blockMat = new THREE.MeshStandardMaterial({ map: atlasTex, vertexColors: true, alphaTest: 0.5, side: THREE.FrontSide, roughness: 1.0, metalness: 0.0, envMapIntensity: 0.55 });
+/* Greedy meshing merges many block faces into one large quad, so the atlas UV
+   can no longer be baked per vertex. Each vertex carries the atlas origin of
+   its tile (`aTile`) and the shader repeats that single tile across the merged
+   quad with fract(). The atlas uses NearestFilter and no mipmaps, so this stays
+   crisp and does not bleed into neighbouring tiles. */
+/* Baked into the shader source: a uniform would also work, but a literal keeps
+   the tiling independent of material/uniform plumbing. */
+const TILE_UV_SIZE = (1 / TPR - 1 / ATLAS).toFixed(8);
+/* Shared by the visible block shader and the shadow depth shader below. */
+const TILED_MAP_FRAGMENT = '#ifdef USE_MAP\n' +
+  '\tvec4 sampledDiffuseColor = texture2D( map, vTileData.xy + fract( vTileData.zw ) * ' + TILE_UV_SIZE + ' );\n' +
+  '\tdiffuseColor *= sampledDiffuseColor;\n' +
+  '#endif';
+const TILED_UV_VERTEX = '#include <uv_vertex>\n\tvTileData = vec4(aTile, uv);';
 blockMat.onBeforeCompile = (shader) => {
-  shader.vertexShader = 'attribute float aSpec;\nvarying float vSpec;\n' + shader.vertexShader;
+  shader.vertexShader = 'attribute float aSpec;\nattribute vec2 aTile;\nvarying float vSpec;\nvarying vec4 vTileData;\n' + shader.vertexShader;
   shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvSpec = aSpec;');
-  shader.fragmentShader = 'varying float vSpec;\n' + shader.fragmentShader;
+  /* The quad-local uv is passed through untouched (xy = atlas tile origin,
+     zw = uv). The wrap has to happen per *fragment*: both ends of a merged
+     quad sit on whole numbers, so fract() in the vertex shader collapses them
+     to the same value and stretches a single tile across the whole quad. */
+  shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', TILED_UV_VERTEX);
+  shader.fragmentShader = 'varying float vSpec;\nvarying vec4 vTileData;\n' + shader.fragmentShader;
+  /* onBeforeCompile still sees the raw `#include` directives (three resolves
+     them later), so the lookup has to be replaced at the include, not at the
+     final texture2D() call. Mirrors three r160's map_fragment. */
+  shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', TILED_MAP_FRAGMENT);
   shader.fragmentShader = shader.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n\troughnessFactor = mix(roughnessFactor, 0.13, vSpec);');
   shader.fragmentShader = shader.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n\tmetalnessFactor = mix(metalnessFactor, 0.78, vSpec);');
+};
+/* blockMat is alpha-tested, so three's shadow pass derives a depth material that
+   samples the same atlas. That shader reads the geometry's raw `uv`, which greedy
+   meshing replaced with quad-local coordinates - the alpha test would then cut
+   against the whole atlas and punch striped holes in every shadow caster. Chunk
+   meshes therefore get an explicit depth material with the same tiling. */
+const chunkDepthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: atlasTex, alphaTest: 0.5 });
+chunkDepthMat.onBeforeCompile = (shader) => {
+  shader.vertexShader = 'attribute vec2 aTile;\nvarying vec4 vTileData;\n' + shader.vertexShader;
+  shader.vertexShader = shader.vertexShader.replace('#include <uv_vertex>', TILED_UV_VERTEX);
+  shader.fragmentShader = 'varying vec4 vTileData;\n' + shader.fragmentShader;
+  shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', TILED_MAP_FRAGMENT);
 };
 const chunkMeshes = new Map();
 const bedMeshes = new Map();
@@ -1835,6 +1866,34 @@ function makeBedMesh(blockId) {
 }
 const AO_LEVELS = [0.58, 0.74, 0.89, 1.0];
 function aoOccluder(x, y, z) { const id = getBlock(x, y, z); if (!id) return 0; const d = BLOCKS[id]; return (d && !d.bed && !d.trans) ? 1 : 0; }
+/* ---- Greedy meshing tables ------------------------------------------------
+   FACE_UV_DIR records which tangent axis drives the texture U/V for each face
+   and whether that axis was mirrored by the old per-face mapping. AO_OFFSETS
+   holds the four corner offsets (along the face tangents) used for ambient
+   occlusion. */
+const FACE_UV_DIR = [
+  { uAxisB: true, flipU: false, flipV: true },  // +Y
+  { uAxisB: true, flipU: false, flipV: false }, // -Y
+  { uAxisB: true, flipU: true, flipV: false },  // +X
+  { uAxisB: true, flipU: false, flipV: false }, // -X
+  { uAxisB: false, flipU: false, flipV: false },// +Z
+  { uAxisB: false, flipU: true, flipV: false }  // -Z
+];
+const AO_OFFSETS = FACES.map((F, f) => {
+  const A = FACE_AXIS_A[f], B = FACE_AXIS_B[f];
+  return F.v.map(v => [v[A] * 2 - 1, v[B] * 2 - 1]);
+});
+/* Maps a merged-quad corner (aFrac,bFrac) back to the matching FACES vertex,
+   so the four per-vertex AO values stay attached to the right corners. */
+const AO_INDEX = FACES.map((F, f) => {
+  const A = FACE_AXIS_A[f], B = FACE_AXIS_B[f];
+  const idx = new Uint8Array(4);
+  for (let i = 0; i < 4; i++) idx[(F.v[i][A] << 1) | F.v[i][B]] = i;
+  return idx;
+});
+const CHUNK_VOL = new Uint8Array(CH * CH * WORLD_H);
+const CHUNK_MASK = new Uint32Array(CH * WORLD_H);
+const QUAD_A = new Float32Array(4), QUAD_B = new Float32Array(4);
 function buildChunk(cx, cz) {
   /* Deleting the current entry while iterating a Map is safe - the old code
      copied the whole map into an array first, which allocated on every chunk
@@ -1851,79 +1910,191 @@ function buildChunk(cx, cz) {
       chestMeshes.delete(key);
     }
   }
-  const positions = []; const normals = []; const colors = []; const uvs = []; const indices = []; const specs = []; let vc = 0;
+  const positions = []; const normals = []; const colors = []; const uvs = []; const indices = []; const specs = []; const tiles = []; let vc = 0;
   const bedSpots = []; const chestSpots = [];
   const x0 = cx * CH; const z0 = cz * CH;
-  for (let x = x0; x < x0 + CH; x++) {
-    for (let z = z0; z < z0 + CH; z++) {
+  const vol = CHUNK_VOL;
+  const CH2 = CH * CH;
+
+  /* One pass fills the local block volume and pulls out the entity blocks
+     (beds/chests) and ladders, which stay as separate geometry. */
+  for (let x = 0; x < CH; x++) {
+    for (let z = 0; z < CH; z++) {
+      const col = z * CH + x;
+      const wx = x0 + x, wz = z0 + z;
       for (let y = 0; y < WORLD_H; y++) {
-        const id = getBlock(x, y, z); if (!id) continue;
+        const id = getBlock(wx, y, wz);
+        vol[y * CH2 + col] = id;
+        if (!id) continue;
         const def = BLOCKS[id]; if (!def) continue;
         /* Beds and chests are entity meshes, not chunk geometry. Collect them
            here instead of rescanning the whole 12k-cell column afterwards. */
-        if (def.bed) { if (getBlock(x, y, z - 1) !== id) bedSpots.push([x, y, z, id]); continue; }
-        if (def.chest) { chestSpots.push([x, y, z, id]); continue; }
-        const specVal = SPEC_BY_BLOCK[id] || 0;
+        if (def.bed) { if (getBlock(wx, y, wz - 1) !== id) bedSpots.push([wx, y, wz, id]); continue; }
+        if (def.chest) { chestSpots.push([wx, y, wz, id]); continue; }
         if (def.ladder) {
-          const nN = getBlock(x, y, z - 1), nS = getBlock(x, y, z + 1), nW = getBlock(x - 1, y, z), nE = getBlock(x + 1, y, z);
+          const nN = getBlock(wx, y, wz - 1), nS = getBlock(wx, y, wz + 1), nW = getBlock(wx - 1, y, wz), nE = getBlock(wx + 1, y, wz);
           const isWall = (nid) => nid && BLOCKS[nid] && !BLOCKS[nid].ladder;
           const T_OFF = 0.06, T_OFF2 = 0.94;
           const uvt = tileUV(T.ladder);
           let verts, nn;
-          if (isWall(nN)) { verts = [[x, y, z + T_OFF], [x + 1, y, z + T_OFF], [x + 1, y + 1, z + T_OFF], [x, y + 1, z + T_OFF]]; nn = [0, 0, 1]; }
-          else if (isWall(nS)) { verts = [[x + 1, y, z + T_OFF2], [x, y, z + T_OFF2], [x, y + 1, z + T_OFF2], [x + 1, y + 1, z + T_OFF2]]; nn = [0, 0, -1]; }
-          else if (isWall(nW)) { verts = [[x + T_OFF, y, z + 1], [x + T_OFF, y, z], [x + T_OFF, y + 1, z], [x + T_OFF, y + 1, z + 1]]; nn = [1, 0, 0]; }
-          else if (isWall(nE)) { verts = [[x + T_OFF2, y, z], [x + T_OFF2, y, z + 1], [x + T_OFF2, y + 1, z + 1], [x + T_OFF2, y + 1, z]]; nn = [-1, 0, 0]; }
-          else { verts = [[x, y, z + T_OFF], [x + 1, y, z + T_OFF], [x + 1, y + 1, z + T_OFF], [x, y + 1, z + T_OFF]]; nn = [0, 0, 1]; }
-          for (let i = 0; i < 4; i++) { positions.push(verts[i][0], verts[i][1], verts[i][2]); normals.push(nn[0], nn[1], nn[2]); colors.push(0.93, 0.93, 0.93); specs.push(0); const lu = FACE_UV[i][0], lv = FACE_UV[i][1]; uvs.push(uvt[0] + lu * (uvt[2] - uvt[0]), uvt[1] + lv * (uvt[3] - uvt[1])); }
+          if (isWall(nN)) { verts = [[wx, y, wz + T_OFF], [wx + 1, y, wz + T_OFF], [wx + 1, y + 1, wz + T_OFF], [wx, y + 1, wz + T_OFF]]; nn = [0, 0, 1]; }
+          else if (isWall(nS)) { verts = [[wx + 1, y, wz + T_OFF2], [wx, y, wz + T_OFF2], [wx, y + 1, wz + T_OFF2], [wx + 1, y + 1, wz + T_OFF2]]; nn = [0, 0, -1]; }
+          else if (isWall(nW)) { verts = [[wx + T_OFF, y, wz + 1], [wx + T_OFF, y, wz], [wx + T_OFF, y + 1, wz], [wx + T_OFF, y + 1, wz + 1]]; nn = [1, 0, 0]; }
+          else if (isWall(nE)) { verts = [[wx + T_OFF2, y, wz], [wx + T_OFF2, y, wz + 1], [wx + T_OFF2, y + 1, wz + 1], [wx + T_OFF2, y + 1, wz]]; nn = [-1, 0, 0]; }
+          else { verts = [[wx, y, wz + T_OFF], [wx + 1, y, wz + T_OFF], [wx + 1, y + 1, wz + T_OFF], [wx, y + 1, wz + T_OFF]]; nn = [0, 0, 1]; }
+          for (let i = 0; i < 4; i++) {
+            positions.push(verts[i][0], verts[i][1], verts[i][2]);
+            normals.push(nn[0], nn[1], nn[2]);
+            colors.push(0.93, 0.93, 0.93); specs.push(0);
+            uvs.push(FACE_UV[i][0], FACE_UV[i][1]);
+            tiles.push(uvt[0], uvt[1]);
+          }
           indices.push(vc, vc + 1, vc + 2, vc, vc + 2, vc + 3); vc += 4;
-          continue;
-        }
-        for (let f = 0; f < 6; f++) {
-          const F = FACES[f];
-          const nid = getBlock(x + F.n[0], y + F.n[1], z + F.n[2]);
-          if (nid) {
-            const ndef = BLOCKS[nid];
-            if (!ndef) continue;
-            if (ndef.bed) { }
-            else if (ndef.chest) { }
-            else if (ndef.trans && ndef === def) continue;
-            else if (!ndef.trans) continue;
-          }
-          const tile = f === 0 ? def.tiles[0] : f === 1 ? def.tiles[1] : def.tiles[2];
-          const [u0, v0, u1, v1] = tileUV(tile);
-          const shade = F.shade;
-          const nx = F.n[0], ny = F.n[1], nz = F.n[2];
-          const aAxis = FACE_AXIS_A[f]; const bAxis = FACE_AXIS_B[f];
-          const ax = x + nx, ay = y + ny, az = z + nz;
-          const ao4 = [3, 3, 3, 3];
-          for (let i = 0; i < 4; i++) {
-            const V = F.v[i];
-            const ca = V[aAxis] * 2 - 1; const cb = V[bAxis] * 2 - 1;
-            const oa0 = aAxis === 0 ? ca : 0, oa1 = aAxis === 1 ? ca : 0, oa2 = aAxis === 2 ? ca : 0;
-            const ob0 = bAxis === 0 ? cb : 0, ob1 = bAxis === 1 ? cb : 0, ob2 = bAxis === 2 ? cb : 0;
-            const s1 = aoOccluder(ax + oa0, ay + oa1, az + oa2);
-            const s2 = aoOccluder(ax + ob0, ay + ob1, az + ob2);
-            const cc = aoOccluder(ax + oa0 + ob0, ay + oa1 + ob1, az + oa2 + ob2);
-            ao4[i] = (s1 && s2) ? 0 : (3 - (s1 + s2 + cc));
-          }
-          for (let i = 0; i < 4; i++) {
-            const V = F.v[i];
-            positions.push(x + V[0], y + V[1], z + V[2]);
-            normals.push(nx, ny, nz);
-            const k = shade * AO_LEVELS[ao4[i]];
-            colors.push(k, k, k);
-            specs.push(specVal);
-            const lu = FACE_UV[i][0], lv = FACE_UV[i][1];
-            uvs.push(u0 + lu * (u1 - u0), v0 + lv * (v1 - v0));
-          }
-          if (ao4[0] + ao4[2] > ao4[1] + ao4[3]) { indices.push(vc, vc + 1, vc + 2, vc, vc + 2, vc + 3); }
-          else { indices.push(vc + 1, vc + 2, vc + 3, vc + 1, vc + 3, vc); }
-          vc += 4;
         }
       }
     }
   }
+
+  /* Ambient-occlusion lookup that stays inside the chunk volume when it can,
+     instead of going through the world Map for every sample. */
+  const occAt = (lx, ly, lz) => {
+    if (lx >= 0 && lx < CH && lz >= 0 && lz < CH && ly >= 0 && ly < WORLD_H) {
+      const id = vol[ly * CH2 + lz * CH + lx];
+      if (!id) return 0;
+      const d = BLOCKS[id];
+      return (d && !d.bed && !d.trans) ? 1 : 0;
+    }
+    return aoOccluder(x0 + lx, ly, z0 + lz);
+  };
+
+  /* Emit one merged quad. `key` packs block id, tile, specular level and the
+     four AO values so only visually identical faces ever merge. */
+  const pushQuad = (f, axis, sign, s, a, b, w, h, key) => {
+    const tile = (key >>> 8) & 0xff;
+    const spec = ((key >>> 16) & 0xff) / 255;
+    const aoVals = [(key >>> 24) & 3, (key >>> 26) & 3, (key >>> 28) & 3, (key >>> 30) & 3];
+    const uvt = tileUV(tile);
+    const n = FACES[f].n;
+    const shade = FACES[f].shade;
+    const aoIdx = AO_INDEX[f];
+    const plane = s + (sign > 0 ? 1 : 0);
+    const a1 = a + w, b1 = b + h;
+    if (sign > 0) {
+      QUAD_A[0] = a; QUAD_B[0] = b; QUAD_A[1] = a1; QUAD_B[1] = b; QUAD_A[2] = a1; QUAD_B[2] = b1; QUAD_A[3] = a; QUAD_B[3] = b1;
+    } else {
+      QUAD_A[0] = a; QUAD_B[0] = b; QUAD_A[1] = a; QUAD_B[1] = b1; QUAD_A[2] = a1; QUAD_B[2] = b1; QUAD_A[3] = a1; QUAD_B[3] = b;
+    }
+    const dir = FACE_UV_DIR[f];
+    for (let i = 0; i < 4; i++) {
+      const ca = QUAD_A[i], cb = QUAD_B[i];
+      let px, py, pz;
+      if (axis === 0) { px = x0 + plane; py = ca; pz = z0 + cb; }
+      else if (axis === 1) { py = plane; pz = z0 + ca; px = x0 + cb; }
+      else { pz = z0 + plane; px = x0 + ca; py = cb; }
+      positions.push(px, py, pz);
+      normals.push(n[0], n[1], n[2]);
+      const k = shade * AO_LEVELS[aoVals[aoIdx[((ca === a ? 0 : 1) << 1) | (cb === b ? 0 : 1)]]];
+      colors.push(k, k, k);
+      specs.push(spec);
+      const dA = ca - a, dB = cb - b;
+      let u, v;
+      if (dir.uAxisB) { u = dir.flipU ? h - dB : dB; v = dir.flipV ? w - dA : dA; }
+      else { u = dir.flipU ? w - dA : dA; v = dir.flipV ? h - dB : dB; }
+      uvs.push(u, v);
+      tiles.push(uvt[0], uvt[1]);
+    }
+    indices.push(vc, vc + 1, vc + 2, vc, vc + 2, vc + 3);
+    vc += 4;
+  };
+
+  /* Walk one face direction: fill a 2D mask for each slice, then merge equal
+     neighbours into the largest possible rectangles. */
+  const sweepFace = (f) => {
+    const axis = FACE_AXIS[f];
+    const sign = FACES[f].n[axis];
+    const Aaxis = FACE_AXIS_A[f], Baxis = FACE_AXIS_B[f];
+    const dimN = axis === 1 ? WORLD_H : CH;
+    const dimA = Aaxis === 1 ? WORLD_H : CH;
+    const dimB = Baxis === 1 ? WORLD_H : CH;
+    const mask = CHUNK_MASK;
+    const n = FACES[f].n;
+    const aoOff = AO_OFFSETS[f];
+    const nSign = sign;
+    for (let s = 0; s < dimN; s++) {
+      const span = dimA * dimB;
+      for (let i = 0; i < span; i++) mask[i] = 0;
+      for (let b = 0; b < dimB; b++) {
+        for (let a = 0; a < dimA; a++) {
+          let lx, ly, lz, wx, wy, wz;
+          if (axis === 0) { lx = s; ly = a; lz = b; wx = x0 + s; wy = a; wz = z0 + b; }
+          else if (axis === 1) { ly = s; lz = a; lx = b; wx = x0 + b; wy = s; wz = z0 + a; }
+          else { lz = s; lx = a; ly = b; wx = x0 + a; wy = b; wz = z0 + s; }
+          const id = vol[ly * CH2 + lz * CH + lx];
+          if (!id) continue;
+          const def = BLOCKS[id];
+          if (!def || def.bed || def.chest || def.ladder) continue;
+          /* Face culling: identical transparent blocks hide each other; solid
+             neighbours hide everything except beds/chests. */
+          const nx = wx + n[0], ny = wy + n[1], nz = wz + n[2];
+          let nid;
+          if (nx >= x0 && nx < x0 + CH && nz >= z0 && nz < z0 + CH && ny >= 0 && ny < WORLD_H) {
+            nid = vol[ny * CH2 + (nz - z0) * CH + (nx - x0)];
+          } else {
+            nid = getBlock(nx, ny, nz);
+          }
+          if (nid) {
+            const ndef = BLOCKS[nid];
+            if (!ndef) continue;
+            if (!(ndef.bed || ndef.chest || (ndef.trans && ndef !== def))) continue;
+          }
+          const nlx = lx + n[0], nly = ly + n[1], nlz = lz + n[2];
+          let ao0 = 3, ao1 = 3, ao2 = 3, ao3 = 3;
+          for (let vi = 0; vi < 4; vi++) {
+            const oa = aoOff[vi][0], ob = aoOff[vi][1];
+            let s1x = nlx, s1y = nly, s1z = nlz;
+            if (Aaxis === 0) s1x += oa; else if (Aaxis === 1) s1y += oa; else s1z += oa;
+            let s2x = nlx, s2y = nly, s2z = nlz;
+            if (Baxis === 0) s2x += ob; else if (Baxis === 1) s2y += ob; else s2z += ob;
+            const ccx = s1x + (Baxis === 0 ? ob : 0);
+            const ccy = s1y + (Baxis === 1 ? ob : 0);
+            const ccz = s1z + (Baxis === 2 ? ob : 0);
+            const s1 = occAt(s1x, s1y, s1z);
+            const s2 = occAt(s2x, s2y, s2z);
+            const cc = occAt(ccx, ccy, ccz);
+            const ao = (s1 && s2) ? 0 : (3 - (s1 + s2 + cc));
+            if (vi === 0) ao0 = ao; else if (vi === 1) ao1 = ao; else if (vi === 2) ao2 = ao; else ao3 = ao;
+          }
+          const specQ = Math.round((SPEC_BY_BLOCK[id] || 0) * 255);
+          const tile = f === 0 ? def.tiles[0] : f === 1 ? def.tiles[1] : def.tiles[2];
+          mask[b * dimA + a] = (id | (tile << 8) | (specQ << 16) | (ao0 << 24) | (ao1 << 26) | (ao2 << 28) | (ao3 << 30)) >>> 0;
+        }
+      }
+      /* Greedy rectangle merge over the filled mask. */
+      for (let b = 0; b < dimB; b++) {
+        const row = b * dimA;
+        for (let a = 0; a < dimA;) {
+          const key = mask[row + a];
+          if (!key) { a++; continue; }
+          let w = 1;
+          while (a + w < dimA && mask[row + a + w] === key) w++;
+          let h = 1;
+          grow: while (b + h < dimB) {
+            const r = (b + h) * dimA;
+            for (let k = 0; k < w; k++) if (mask[r + a + k] !== key) break grow;
+            h++;
+          }
+          pushQuad(f, axis, nSign, s, a, b, w, h, key);
+          for (let bb = 0; bb < h; bb++) {
+            const r = (b + bb) * dimA;
+            for (let aa = 0; aa < w; aa++) mask[r + a + aa] = 0;
+          }
+          a += w;
+        }
+      }
+    }
+  };
+  for (let f = 0; f < 6; f++) sweepFace(f);
+
   const chunkKey = cx + ',' + cz;
   const old = chunkMeshes.get(chunkKey);
   if (old) { scene.remove(old); old.geometry.dispose(); chunkMeshes.delete(chunkKey); }
@@ -1933,10 +2104,12 @@ function buildChunk(cx, cz) {
     g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    g.setAttribute('aTile', new THREE.Float32BufferAttribute(tiles, 2));
     g.setAttribute('aSpec', new THREE.Float32BufferAttribute(specs, 1));
     g.setIndex(indices); g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, blockMat);
     mesh.castShadow = true; mesh.receiveShadow = true;
+    mesh.customDepthMaterial = chunkDepthMat;
     /* Chunk meshes never move: skip the per-frame matrix update. */
     mesh.matrixAutoUpdate = false;
     mesh.updateMatrix();
@@ -3029,6 +3202,10 @@ function netQoSFor(msg) {
 }
 function netSend(msg, opts) {
   if (!msg || !msg.t || !NET.myId || NET.mode === 'idle') return;
+  /* Solo matches have no relay at all. Queueing publishes only to have
+     rawPublish() drop them still costs a JSON-free object plus a 30 ms timer
+     per message, and generator pickups can emit dozens per second. */
+  if (NET.transport === 'offline') return;
   stampMsg(msg);
   /* Prefer the direct WebRTC channel; fall back to the relay only for peers
      that have not (or cannot) connect P2P. Duplicate copies are harmless:
@@ -9011,6 +9188,14 @@ function paintSlot(el, stack) {
   ic.style.backgroundSize = `${TPR * 32}px ${TPR * 32}px`;
   cn.textContent = stack.count > 1 ? stack.count : '';
 }
+/* addItem() runs once per collected drop and a generator burst can hand over a
+   dozen items in a second. Repainting all 45 slots that often is pure waste, so
+   pickups only flag the HUD and stepWorld() flushes it once per simulation
+   step. Direct UI actions (inventory clicks, armour swaps) still call
+   updateUI() immediately. */
+let uiDirty = false;
+function markUIDirty() { uiDirty = true; }
+function flushUIDirty() { if (!uiDirty) return; uiDirty = false; updateUI(); }
 function updateUI() {
   for (let i = 0; i < 9; i++) { paintSlot(hotbarSlots[i], inv[i]); paintSlot(invHotSlots[i], inv[i]); hotbarSlots[i].classList.toggle('sel', i === selectedSlot); invHotSlots[i].classList.toggle('sel', i === selectedSlot); }
   for (let i = 0; i < 27; i++) paintSlot(invSlots[i], inv[9 + i]);
@@ -9127,7 +9312,7 @@ function addItemStack(stack) {
   for (let i = 0; i < 36 && count > 0; i++) { if (!inv[i]) { const m = Math.min(max, count); const st = { id: stack.id, count: m }; if (typeof stack.durability === 'number') st.durability = stack.durability; inv[i] = st; count -= m; } }
   return count;
 }
-function addItem(id, count = 1) { addItemStack({ id, count }); updateUI(); }
+function addItem(id, count = 1) { addItemStack({ id, count }); markUIDirty(); }
 function countItem(id) { let n = 0; for (let i = 0; i < 36; i++) if (inv[i] && inv[i].id === id) n += inv[i].count; return n; }
 function consumeItem(id, count) { let need = count; for (let i = 0; i < 36 && need > 0; i++) { if (inv[i] && inv[i].id === id) { const take = Math.min(inv[i].count, need); inv[i].count -= take; need -= take; if (inv[i].count <= 0) inv[i] = null; } } updateUI(); }
 function heldStack() { return inv[selectedSlot]; }
@@ -9148,6 +9333,34 @@ function makeLadderPlaneItem(size) {
   uvAttr.setXY(2, col / TPR, 1 - row / TPR); uvAttr.setXY(3, (col + 1) / TPR, 1 - row / TPR);
   uvAttr.needsUpdate = true; return new THREE.Mesh(geo, getDroppedPlaneMat());
 }
+/* One prototype per item id. Drops are visually identical, so the geometry is
+   built once and shared by every clone (see DroppedItem.buildMesh). */
+const droppedItemProtos = new Map();
+function droppedItemPrototype(itemId) {
+  let proto = droppedItemProtos.get(itemId);
+  if (proto !== undefined) return proto;
+  proto = null;
+  const def = ITEMS[itemId];
+  if (def) {
+    if (def.kind === 'block') {
+      if (def.block === 28) proto = makeLadderPlaneItem(0.28);
+      else { const size = 0.28; const geo = new THREE.BoxGeometry(size, size, size); applyBlockFaceUVs(geo, BLOCKS[def.block]); proto = new THREE.Mesh(geo, getDroppedBlockMat()); }
+    } else if (def.kind === 'tool') proto = makePixelTool(def.tile, 0.6);
+    else {
+      const geo = new THREE.PlaneGeometry(0.28, 0.28); const uvAttr = geo.attributes.uv;
+      const t = def.tile; const col = t % TPR, row = Math.floor(t / TPR);
+      uvAttr.setXY(0, col / TPR, 1 - (row + 1) / TPR); uvAttr.setXY(1, (col + 1) / TPR, 1 - (row + 1) / TPR);
+      uvAttr.setXY(2, col / TPR, 1 - row / TPR); uvAttr.setXY(3, (col + 1) / TPR, 1 - row / TPR);
+      uvAttr.needsUpdate = true;
+      proto = new THREE.Mesh(geo, getDroppedPlaneMat());
+    }
+    /* Tiny spinning items are not worth a shadow pass entry, and they force
+       the half-rate shadow map to re-render. Receiving stays on for shading. */
+    proto.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
+  }
+  droppedItemProtos.set(itemId, proto);
+  return proto;
+}
 class DroppedItem {
   constructor(itemId, count, x, y, z, initVel, pickupDelay, netId) {
     this.itemId = itemId; this.count = count;
@@ -9158,22 +9371,12 @@ class DroppedItem {
     this.buildMesh();
   }
   buildMesh() {
-    const def = ITEMS[this.itemId]; if (!def) return;
-    if (def.kind === 'block') {
-      if (def.block === 28) { this.mesh = makeLadderPlaneItem(0.28); }
-      else { const size = 0.28; const geo = new THREE.BoxGeometry(size, size, size); applyBlockFaceUVs(geo, BLOCKS[def.block]); this.mesh = new THREE.Mesh(geo, getDroppedBlockMat()); }
-    } else if (def.kind === 'tool') { this.mesh = makePixelTool(def.tile, 0.6); }
-    else {
-      const geo = new THREE.PlaneGeometry(0.28, 0.28); const uvAttr = geo.attributes.uv;
-      const t = def.tile; const col = t % TPR, row = Math.floor(t / TPR);
-      uvAttr.setXY(0, col / TPR, 1 - (row + 1) / TPR); uvAttr.setXY(1, (col + 1) / TPR, 1 - (row + 1) / TPR);
-      uvAttr.setXY(2, col / TPR, 1 - row / TPR); uvAttr.setXY(3, (col + 1) / TPR, 1 - row / TPR);
-      uvAttr.needsUpdate = true;
-      this.mesh = new THREE.Mesh(geo, getDroppedPlaneMat());
-    }
+    const proto = droppedItemPrototype(this.itemId);
+    if (!proto) return;
+    /* Clones share geometry and materials with the prototype, so a generator
+       dumping a dozen ingots no longer rebuilds a box + UV set each time. */
+    this.mesh = proto.clone();
     this.mesh.position.copy(this.pos);
-    if (this.mesh.isMesh) { this.mesh.castShadow = true; this.mesh.receiveShadow = true; }
-    else this.mesh.traverse?.(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     scene.add(this.mesh);
   }
   update(dt) {
@@ -9223,7 +9426,7 @@ class DroppedItem {
     if (this.life <= 0) this.remove();
     if (this.pos.y < -30) this.remove();
   }
-  remove() { if (this.removed) return; this.removed = true; scene.remove(this.mesh); this.mesh.traverse?.(o => o.geometry?.dispose?.()); if (this.mesh.geometry) this.mesh.geometry.dispose(); }
+  remove() { if (this.removed) return; this.removed = true; scene.remove(this.mesh); }
 }
 let _dropCounter = 0;
 function newDropNetId() { _dropCounter++; return (NET.myId || 'local') + '-' + _dropCounter + '-' + Math.floor(Math.random() * 0xFFFF).toString(36); }
@@ -11557,11 +11760,14 @@ const shopTipEl = document.getElementById('shopTip');
 
 function getPlayerWoolId() { return 'b' + PLAYER_TEAM.wool; }
 function paintAtlasIcon(el, tile, size) {
+  /* `size` may be a number (px) or any CSS length, so shop icons can scale with
+     the slot size instead of overflowing it on narrow phones. */
+  const s = typeof size === 'number' ? size + 'px' : size;
   const col = tile % TPR, row = Math.floor(tile / TPR);
-  el.style.width = size + 'px'; el.style.height = size + 'px';
+  el.style.width = s; el.style.height = s;
   el.style.backgroundImage = `url(${atlasURL})`;
-  el.style.backgroundPosition = `-${col * size}px -${row * size}px`;
-  el.style.backgroundSize = `${TPR * size}px ${TPR * size}px`;
+  el.style.backgroundPosition = `calc(${-col} * (${s})) calc(${-row} * (${s}))`;
+  el.style.backgroundSize = `calc(${TPR} * (${s})) calc(${TPR} * (${s}))`;
 }
 const CURRENCY = {
   iron_ingot: { cls: 'iron', label: 'Iron', tile: T.iron_ingot },
@@ -11570,6 +11776,11 @@ const CURRENCY = {
   diamond: { cls: 'diamond', label: 'Diamond', tile: 67 }
 };
 const RESOURCE_ORDER = ['iron_ingot', 'gold_ingot', 'emerald', 'diamond'];
+/* Shop artwork scales with the responsive slot size (see --gslot) so a narrow
+   iPhone never shows 32px icons crammed into 28px slots. */
+const SHOP_ICON_SIZE = 'calc(var(--gslot, 50px) * 0.62)';
+const SHOP_COIN_SIZE = 'clamp(6px, calc(var(--gslot, 50px) * 0.2), 10px)';
+const SHOP_CAT_ICON_SIZE = 'clamp(14px, calc(var(--gslot, 50px) * 0.44), 22px)';
 
 /* Hypixel Bed Wars item shop: classic solo/doubles prices. */
 const SHOP_CATS = [
@@ -11681,7 +11892,7 @@ function buildShopUI() {
     btn.className = 'cat-btn' + (idx === shopCatIndex ? ' active' : '');
     const ic = document.createElement('div'); ic.className = 'ico';
     const iconId = cat.icon === 'wool' ? getPlayerWoolId() : cat.icon;
-    const idef = ITEMS[iconId]; if (idef) paintAtlasIcon(ic, idef.tile, 22);
+    const idef = ITEMS[iconId]; if (idef) paintAtlasIcon(ic, idef.tile, SHOP_CAT_ICON_SIZE);
     btn.appendChild(ic);
     const lb = document.createElement('span'); lb.textContent = cat.name; btn.appendChild(lb);
     btn.title = 'View ' + cat.name;
@@ -11699,12 +11910,12 @@ function buildShopUI() {
     const slot = shopGridEl.children[i]; if (!slot) return;
     const def = ITEMS[getEntryIconId(entry)]; if (!def) return;
     slot.classList.add('item');
-    const ic = document.createElement('div'); ic.className = 'ico'; paintAtlasIcon(ic, def.tile, 32); slot.appendChild(ic);
+    const ic = document.createElement('div'); ic.className = 'ico'; paintAtlasIcon(ic, def.tile, SHOP_ICON_SIZE); slot.appendChild(ic);
     const count = getEntryCount(entry);
     if (count > 1) { const c = document.createElement('div'); c.className = 'cnt'; c.textContent = count; slot.appendChild(c); }
     const meta = CURRENCY[entry.costId];
     const price = document.createElement('div'); price.className = 'price ' + meta.cls;
-    const ci = document.createElement('div'); ci.className = 'ci'; paintAtlasIcon(ci, meta.tile, 10); price.appendChild(ci);
+    const ci = document.createElement('div'); ci.className = 'ci'; paintAtlasIcon(ci, meta.tile, SHOP_COIN_SIZE); price.appendChild(ci);
     const amt = document.createElement('span'); amt.textContent = entry.costCount; price.appendChild(amt);
     slot.appendChild(price);
     slot.addEventListener('click', () => { if (performance.now() - shopOpenedAt < GUI_TAP_GUARD_MS) return; buyItem(entry); });
@@ -11817,7 +12028,7 @@ function buildUpgradeUI() {
     const slot = upgradeGridEl.children[i]; if (!slot) return;
     slot.classList.add('item');
     const def = ITEMS[up.icon]; if (!def) return;
-    const ic = document.createElement('div'); ic.className = 'ico'; paintAtlasIcon(ic, def.tile, 32); slot.appendChild(ic);
+    const ic = document.createElement('div'); ic.className = 'ico'; paintAtlasIcon(ic, def.tile, SHOP_ICON_SIZE); slot.appendChild(ic);
     const price = document.createElement('div'); price.className = 'price diamond'; slot.appendChild(price);
     slot.addEventListener('click', () => { if (performance.now() - upgradeOpenedAt < GUI_TAP_GUARD_MS) return; buyUpgrade(up); });
     slot.addEventListener('mouseenter', e => showUpgradeTip(up, e));
@@ -11851,7 +12062,7 @@ function updateUpgradeUI() {
     else {
       const cost = up.costs[lvl];
       price.className = 'price diamond';
-      const ci = document.createElement('div'); ci.className = 'ci'; paintAtlasIcon(ci, ITEMS.diamond.tile, 10); price.appendChild(ci);
+      const ci = document.createElement('div'); ci.className = 'ci'; paintAtlasIcon(ci, ITEMS.diamond.tile, SHOP_COIN_SIZE); price.appendChild(ci);
       const amt = document.createElement('span'); amt.textContent = cost; price.appendChild(amt);
     }
     el.classList.toggle('disabled', !maxed && countItem('diamond') < up.costs[lvl]);
@@ -11965,6 +12176,8 @@ function stepWorld(dt, now) {
   if (statusTimer > 0.3) { statusTimer = 0; updateStatusBar(); checkMatchEnd(); updatePingMeter(); updateScoreboard(); }
   pingTick(now);
   processDirty();
+  /* Coalesced HUD refresh: pickups only mark the UI dirty (see addItem). */
+  flushUIDirty();
 }
 
 /* ---- Adaptive render scale -------------------------------------------------
